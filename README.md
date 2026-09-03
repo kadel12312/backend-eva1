@@ -10,5 +10,5 @@ Proyecto base desarrollado con Python y Django, configurado con ambiente virtual
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone [https://github.com/MRwuata/backend-eva1.git](https://github.com/MRwuata/backend-eva1.git)
+   git clone https://github.com/MRwuata/backend-eva1.git
    cd backend-eva1

@@ -23,8 +23,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-c2-lps#4)!##k#eqi=g9bghk_x(a)^+wx#-xvrr6vk-+2+j!(4'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
-ALLOWED_HOSTS= ["*"]
+DEBUG = True
+ALLOWED_HOSTS= []
 
 
 # Application definition
@@ -37,6 +37,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'portal',
+    # Django REST Framework
+    'rest_framework',
+
+    
 ]
 
 MIDDLEWARE = [

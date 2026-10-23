@@ -1,7 +1,12 @@
-#raiz de la app
-from django.urls import path
-from . import views
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from .views import CategoriaViewSet, ContactoViewSet, TareaViewSet
+
+router = DefaultRouter()
+router.register(r'categorias', CategoriaViewSet, basename='categoria')
+router.register(r'contactos', ContactoViewSet, basename='contacto')
+router.register(r'tareas', TareaViewSet, basename='tarea')
 
 urlpatterns = [
-    path('', views.bienvenida, name='bienvenida'),
+    path('api/', include(router.urls)),
 ]

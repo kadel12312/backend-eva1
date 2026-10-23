@@ -1,14 +1,7 @@
-# Evaluación 1 - Backend Django
+# Evaluación 1: Backend Agenda Personal Inteligente
 
-Proyecto base desarrollado con Python y Django, configurado con ambiente virtual, rutas modulares, página de bienvenida y manejo de error 404 personalizado.
+API REST construida con Django, Django REST Framework y MariaDB.
 
-## Requisitos previos
-- Python 3.10+
-- Git
-
-## Instrucciones de instalación y ejecución
-
-1. **Clonar el repositorio:**
+1. **Instalar dependencias:**
    ```bash
-   git clone https://github.com/MRwuata/backend-eva1.git
-   cd backend-eva1
+   pip install -r requirements.txt

@@ -1,9 +1,3 @@
--- =====================================================
--- Script 2: Creación de usuario y asignación de permisos
--- Proyecto: Agenda Personal Inteligente
--- Ejecutar como usuario root DESPUÉS del script 01
--- =====================================================
-
 -- 1. Crear usuario local con contraseña
 CREATE USER IF NOT EXISTS 'admin_agenda'@'localhost'
 IDENTIFIED BY 'AgendaPass2026!';

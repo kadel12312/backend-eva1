@@ -1,9 +1,4 @@
--- =====================================================
--- Script 1: Creación de la base de datos
--- Proyecto: Agenda Personal Inteligente
--- Motor: MariaDB / MySQL
--- Ejecutar como usuario root (administrador del motor)
--- =====================================================
+Creación de la base de datos
 
 CREATE DATABASE IF NOT EXISTS agenda_db
 CHARACTER SET utf8mb4

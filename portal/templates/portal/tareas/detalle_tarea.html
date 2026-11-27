@@ -1,0 +1,58 @@
+{% extends 'portal/base.html' %}
+
+{% block titulo %}{{ tarea.titulo }} | Tareas{% endblock %}
+
+{% block contenido %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'bienvenida' %}">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'listado_tareas' %}">Tareas</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ tarea.titulo }}</li>
+    </ol>
+</nav>
+
+<div class="card card-agenda" style="border-left: 8px solid {{ tarea.categoria.color_hex }};">
+    <div class="card-header bg-white border-0 pt-4 px-4">
+        <h2 class="titulo-pagina mb-2">{{ tarea.titulo }}</h2>
+        <span class="badge estado-{{ tarea.estado }}">{{ tarea.get_estado_display }}</span>
+        <span class="badge rounded-pill badge-categoria" style="background-color: {{ tarea.categoria.color_hex }};">{{ tarea.categoria.nombre }}</span>
+    </div>
+    <div class="card-body px-4">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Id</dt>
+            <dd class="col-sm-9">{{ tarea.id }}</dd>
+
+            <dt class="col-sm-3">Descripción</dt>
+            <dd class="col-sm-9">{{ tarea.descripcion|default:"Sin descripción."|linebreaksbr }}</dd>
+
+            <dt class="col-sm-3">Fecha límite</dt>
+            <dd class="col-sm-9">
+                {{ tarea.fecha_limite|date:"l d \d\e F \d\e Y, H:i" }}
+                {% if tarea.estado != 'COMPLETADA' %}
+                    {% now "U" as ahora %}
+                    {% if tarea.fecha_limite|date:"U" < ahora %}<span class="badge text-bg-danger ms-1">Vencida</span>{% endif %}
+                {% endif %}
+            </dd>
+
+            <dt class="col-sm-3">Categoría</dt>
+            <dd class="col-sm-9"><a href="{% url 'detalle_categoria' tarea.categoria.pk %}">{{ tarea.categoria.nombre }}</a></dd>
+
+            <dt class="col-sm-3">Contacto asociado</dt>
+            <dd class="col-sm-9">
+                {% if tarea.contacto_asociado %}
+                    <a href="{% url 'detalle_contacto' tarea.contacto_asociado.pk %}">{{ tarea.contacto_asociado.nombre }}</a>
+                    <small class="text-muted">({{ tarea.contacto_asociado.correo }})</small>
+                {% else %}--{% endif %}
+            </dd>
+
+            <dt class="col-sm-3">Fecha creación</dt>
+            <dd class="col-sm-9">{{ tarea.fecha_creacion|date:"d/m/Y H:i" }}</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white border-0 pb-4 px-4 d-flex flex-wrap gap-2">
+        <a href="{% url 'listado_tareas' %}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+        <a href="{% url 'editar_tarea' tarea.pk %}" class="btn btn-warning"><i class="bi bi-pencil"></i> Editar</a>
+        <a href="{% url 'eliminar_tarea' tarea.pk %}" class="btn btn-danger"><i class="bi bi-trash3"></i> Eliminar</a>
+    </div>
+</div>
+{% endblock %}

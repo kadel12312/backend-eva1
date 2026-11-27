@@ -1,0 +1,46 @@
+{% extends 'portal/base.html' %}
+
+{% block titulo %}{% if object %}Editar{% else %}Crear{% endif %} contacto | Agenda{% endblock %}
+
+{% block contenido %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'bienvenida' %}">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'listado_contactos' %}">Contactos</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{% if object %}Editar{% else %}Crear{% endif %}</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card card-agenda">
+            <div class="card-body p-4">
+                <h2 class="titulo-pagina mb-4">
+                    {% if object %}<i class="bi bi-pencil"></i> Editar contacto{% else %}<i class="bi bi-person-plus"></i> Agregar contacto{% endif %}
+                </h2>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% for error in form.non_field_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+
+                    {% include 'portal/parciales/campo.html' with campo=form.nombre %}
+
+                    <div class="row">
+                        <div class="col-md-6">{% include 'portal/parciales/campo.html' with campo=form.correo %}</div>
+                        <div class="col-md-6">{% include 'portal/parciales/campo.html' with campo=form.telefono %}</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">{% include 'portal/parciales/campo.html' with campo=form.relacion %}</div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-2">
+                        <a href="{% if object %}{% url 'detalle_contacto' object.pk %}{% else %}{% url 'listado_contactos' %}{% endif %}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

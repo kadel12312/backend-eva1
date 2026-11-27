@@ -1,0 +1,76 @@
+{% extends 'portal/base.html' %}
+
+{% block titulo %}Bienvenida | {{ titulo }}{% endblock %}
+
+{% block contenido %}
+<!-- Encabezado principal -->
+<section class="hero mb-4">
+    <span class="badge bg-light text-dark mb-3">SISTEMA DE GESTIÓN DE TAREAS</span>
+    <h1>Bienvenido a tu {{ titulo }}</h1>
+    <p class="lead mb-4">
+        Organiza tus tareas por categoría, asígnales una fecha límite y vincúlalas
+        con tus contactos. Todo tu día, en un solo lugar.
+    </p>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'listado_tareas' %}" class="btn btn-light btn-lg">
+            <i class="bi bi-check2-square"></i> Ver mis tareas
+        </a>
+        <a href="{% url 'crear_tarea' %}" class="btn btn-outline-light btn-lg">
+            <i class="bi bi-plus-lg"></i> Nueva tarea
+        </a>
+    </div>
+</section>
+
+<!-- Resumen -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <a class="stat-card" href="{% url 'listado_tareas' %}">
+            <div class="numero">{{ total_pendientes }}</div>
+            <div class="etiqueta">Sin completar</div>
+        </a>
+    </div>
+    <div class="col-6 col-md-3">
+        <a class="stat-card" href="{% url 'listado_tareas' %}">
+            <div class="numero">{{ total_tareas }}</div>
+            <div class="etiqueta">Tareas</div>
+        </a>
+    </div>
+    <div class="col-6 col-md-3">
+        <a class="stat-card" href="{% url 'listado_categorias' %}">
+            <div class="numero">{{ total_categorias }}</div>
+            <div class="etiqueta">Categorías</div>
+        </a>
+    </div>
+    <div class="col-6 col-md-3">
+        <a class="stat-card" href="{% url 'listado_contactos' %}">
+            <div class="numero">{{ total_contactos }}</div>
+            <div class="etiqueta">Contactos</div>
+        </a>
+    </div>
+</div>
+
+<!-- Próximas tareas -->
+<div class="card card-agenda">
+    <div class="card-body p-4">
+        <h5 class="fw-bold mb-3">📅 Próximas actividades</h5>
+        <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+            {% for tarea in proximas %}
+            <li class="task-item d-flex justify-content-between align-items-center" style="border-left-color: {{ tarea.categoria.color_hex }};">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="task-time">{{ tarea.fecha_limite|date:"d/m H:i" }}</span>
+                    <a href="{% url 'detalle_tarea' tarea.pk %}" class="fw-semibold text-decoration-none text-dark">{{ tarea.titulo }}</a>
+                </div>
+                <span class="badge rounded-pill badge-categoria" style="background-color: {{ tarea.categoria.color_hex }};">
+                    {{ tarea.categoria.nombre }}
+                </span>
+            </li>
+            {% empty %}
+            <li class="text-center text-muted py-3">
+                No hay actividades próximas.
+                <a href="{% url 'crear_tarea' %}">Crea tu primera tarea</a>.
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

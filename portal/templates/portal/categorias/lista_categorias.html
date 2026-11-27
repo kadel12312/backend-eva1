@@ -1,0 +1,63 @@
+{% extends 'portal/base.html' %}
+
+{% block titulo %}Categorías | Agenda{% endblock %}
+
+{% block contenido %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="titulo-pagina mb-0"><i class="bi bi-tags"></i> Categorías</h2>
+    <a href="{% url 'crear_categoria' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Agregar categoría
+    </a>
+</div>
+
+<div class="card card-agenda">
+    <div class="card-body">
+        <form method="get" class="row g-2 mb-3">
+            <div class="col-md-6">
+                <input type="search" name="q" value="{{ request.GET.q }}" class="form-control" placeholder="Buscar por nombre...">
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-outline-primary"><i class="bi bi-search"></i> Buscar</button>
+                {% if request.GET.q %}<a href="{% url 'listado_categorias' %}" class="btn btn-link">Limpiar</a>{% endif %}
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-hover table-agenda">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Nombre</th>
+                        <th>Color</th>
+                        <th>Tareas</th>
+                        <th>Fecha creación</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for categoria in categorias %}
+                    <tr>
+                        <td>{{ categoria.id }}</td>
+                        <td class="fw-semibold">{{ categoria.nombre }}</td>
+                        <td><span class="muestra-color" style="background-color: {{ categoria.color_hex }};"></span> <code>{{ categoria.color_hex }}</code></td>
+                        <td>{{ categoria.num_tareas }}</td>
+                        <td>{{ categoria.fecha_creacion|date:"d/m/Y H:i" }}</td>
+                        <td class="text-end text-nowrap">
+                            <a href="{% url 'detalle_categoria' categoria.pk %}" class="btn btn-info btn-sm" title="Ver detalle"><i class="bi bi-eye"></i></a>
+                            <a href="{% url 'editar_categoria' categoria.pk %}" class="btn btn-warning btn-sm" title="Editar"><i class="bi bi-pencil"></i></a>
+                            <a href="{% url 'eliminar_categoria' categoria.pk %}" class="btn btn-danger btn-sm" title="Eliminar"><i class="bi bi-trash3"></i></a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">No se encontraron categorías.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% include 'portal/parciales/paginacion.html' %}
+    </div>
+</div>
+{% endblock %}

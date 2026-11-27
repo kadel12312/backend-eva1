@@ -1,0 +1,154 @@
+/* Estilos propios de Agenda Personal Inteligente (sobre Bootstrap 5) */
+
+:root {
+    --agenda-indigo: #4338ca;
+    --agenda-indigo-claro: #eef2ff;
+    --agenda-oscuro: #0f172a;
+    --bs-primary: #4338ca;
+    --bs-primary-rgb: 67, 56, 202;
+    --bs-link-color: #4338ca;
+    --bs-link-color-rgb: 67, 56, 202;
+    --bs-link-hover-color: #312e81;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+
+/* Barra de navegación con el degradado de la página original */
+.navbar-agenda {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+}
+
+.navbar-agenda::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #6366f1, #06b6d4, #10b981, #f59e0b, #ec4899);
+}
+
+.navbar-agenda .navbar-brand { font-weight: 800; letter-spacing: -0.3px; }
+.navbar-agenda .nav-link { font-weight: 600; }
+.navbar-agenda .nav-link.active { color: #fff !important; border-bottom: 2px solid #06b6d4; }
+
+/* Botones primarios en índigo */
+.btn-primary {
+    --bs-btn-bg: #4338ca;
+    --bs-btn-border-color: #4338ca;
+    --bs-btn-hover-bg: #3730a3;
+    --bs-btn-hover-border-color: #3730a3;
+    --bs-btn-active-bg: #312e81;
+    --bs-btn-active-border-color: #312e81;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #4338ca;
+    --bs-btn-border-color: #4338ca;
+    --bs-btn-hover-bg: #4338ca;
+    --bs-btn-hover-border-color: #4338ca;
+    --bs-btn-active-bg: #3730a3;
+}
+
+/* Tarjetas */
+.card-agenda {
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.35);
+}
+
+.titulo-pagina { font-weight: 800; color: #1e1b4b; }
+
+.table-agenda thead th {
+    background: #1e1b4b;
+    color: #fff;
+    font-weight: 600;
+    border: 0;
+}
+
+.table-agenda td { vertical-align: middle; }
+
+/* Muestra de color de categoría */
+.muestra-color {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    vertical-align: middle;
+}
+
+.badge-categoria { color: #fff; font-weight: 600; }
+
+/* Estados de tareas */
+.estado-PENDIENTE { background: #f59e0b; }
+.estado-EN_PROCESO { background: #0ea5e9; }
+.estado-COMPLETADA { background: #10b981; }
+
+/* Página de bienvenida */
+.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+    color: #fff;
+    border-radius: 24px;
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(90deg, #6366f1, #06b6d4, #10b981, #f59e0b, #ec4899);
+}
+
+.hero h1 { font-weight: 800; font-size: 2.4rem; }
+.hero .lead { color: #c7d2fe; }
+
+.stat-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.35);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.15s ease;
+}
+
+.stat-card:hover { transform: translateY(-3px); color: inherit; }
+.stat-card .numero { font-size: 2rem; font-weight: 800; color: var(--agenda-indigo); line-height: 1; }
+.stat-card .etiqueta { font-size: 0.8rem; text-transform: uppercase; font-weight: 700; color: #64748b; letter-spacing: 0.5px; }
+
+.task-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left-width: 6px;
+    padding: 14px 18px;
+    border-radius: 14px;
+}
+
+.task-time {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0ea5e9;
+    background: #e0f2fe;
+    padding: 4px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+footer { color: #64748b; font-size: 0.85rem; }

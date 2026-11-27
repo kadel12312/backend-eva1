@@ -1,0 +1,75 @@
+{% extends 'portal/base.html' %}
+
+{% block titulo %}Tareas | Agenda{% endblock %}
+
+{% block contenido %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="titulo-pagina mb-0"><i class="bi bi-check2-square"></i> Tareas</h2>
+    <a href="{% url 'crear_tarea' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Agregar tarea
+    </a>
+</div>
+
+<div class="card card-agenda">
+    <div class="card-body">
+        <form method="get" class="row g-2 mb-3">
+            <div class="col-md-5">
+                <input type="search" name="q" value="{{ request.GET.q }}" class="form-control" placeholder="Buscar por título o descripción...">
+            </div>
+            <div class="col-md-3">
+                <select name="estado" class="form-select">
+                    <option value="">Todos los estados</option>
+                    {% for valor, nombre in estados %}
+                    <option value="{{ valor }}" {% if valor == estado_actual %}selected{% endif %}>{{ nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-outline-primary"><i class="bi bi-funnel"></i> Filtrar</button>
+                {% if request.GET.q or request.GET.estado %}<a href="{% url 'listado_tareas' %}" class="btn btn-link">Limpiar</a>{% endif %}
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-hover table-agenda">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Título</th>
+                        <th>Categoría</th>
+                        <th>Fecha límite</th>
+                        <th>Estado</th>
+                        <th>Contacto</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for tarea in tareas %}
+                    <tr>
+                        <td>{{ tarea.id }}</td>
+                        <td class="fw-semibold">{{ tarea.titulo }}</td>
+                        <td>
+                            <span class="badge rounded-pill badge-categoria" style="background-color: {{ tarea.categoria.color_hex }};">{{ tarea.categoria.nombre }}</span>
+                        </td>
+                        <td class="text-nowrap">{{ tarea.fecha_limite|date:"d/m/Y H:i" }}</td>
+                        <td><span class="badge estado-{{ tarea.estado }}">{{ tarea.get_estado_display }}</span></td>
+                        <td>{{ tarea.contacto_asociado.nombre|default:"--" }}</td>
+                        <td class="text-end text-nowrap">
+                            <a href="{% url 'detalle_tarea' tarea.pk %}" class="btn btn-info btn-sm" title="Ver detalle"><i class="bi bi-eye"></i></a>
+                            <a href="{% url 'editar_tarea' tarea.pk %}" class="btn btn-warning btn-sm" title="Editar"><i class="bi bi-pencil"></i></a>
+                            <a href="{% url 'eliminar_tarea' tarea.pk %}" class="btn btn-danger btn-sm" title="Eliminar"><i class="bi bi-trash3"></i></a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">No se encontraron tareas.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% include 'portal/parciales/paginacion.html' %}
+    </div>
+</div>
+{% endblock %}

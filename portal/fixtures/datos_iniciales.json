@@ -1,0 +1,191 @@
+[
+    {
+        "model": "portal.categoria",
+        "pk": 1,
+        "fields": {
+            "nombre": "Trabajo",
+            "color_hex": "#4f46e5",
+            "fecha_creacion": "2026-11-01T09:00:00-03:00"
+        }
+    },
+    {
+        "model": "portal.categoria",
+        "pk": 2,
+        "fields": {
+            "nombre": "Universidad",
+            "color_hex": "#0ea5e9",
+            "fecha_creacion": "2026-11-01T09:00:00-03:00"
+        }
+    },
+    {
+        "model": "portal.categoria",
+        "pk": 3,
+        "fields": {
+            "nombre": "Personal",
+            "color_hex": "#10b981",
+            "fecha_creacion": "2026-11-01T09:00:00-03:00"
+        }
+    },
+    {
+        "model": "portal.categoria",
+        "pk": 4,
+        "fields": {
+            "nombre": "Salud",
+            "color_hex": "#ec4899",
+            "fecha_creacion": "2026-11-01T09:00:00-03:00"
+        }
+    },
+    {
+        "model": "portal.categoria",
+        "pk": 5,
+        "fields": {
+            "nombre": "Hogar",
+            "color_hex": "#f59e0b",
+            "fecha_creacion": "2026-11-01T09:00:00-03:00"
+        }
+    },
+    {
+        "model": "portal.contacto",
+        "pk": 1,
+        "fields": {
+            "nombre": "María González",
+            "correo": "maria.gonzalez@correo.cl",
+            "telefono": "+56 9 8765 4321",
+            "relacion": "Trabajo"
+        }
+    },
+    {
+        "model": "portal.contacto",
+        "pk": 2,
+        "fields": {
+            "nombre": "Pedro Soto",
+            "correo": "pedro.soto@correo.cl",
+            "telefono": "+56 9 1122 3344",
+            "relacion": "Estudios"
+        }
+    },
+    {
+        "model": "portal.contacto",
+        "pk": 3,
+        "fields": {
+            "nombre": "Camila Rojas",
+            "correo": "camila.rojas@correo.cl",
+            "telefono": null,
+            "relacion": "Amistad"
+        }
+    },
+    {
+        "model": "portal.contacto",
+        "pk": 4,
+        "fields": {
+            "nombre": "Dra. Andrea Muñoz",
+            "correo": "consulta.munoz@clinica.cl",
+            "telefono": "+56 2 2345 6789",
+            "relacion": "Salud"
+        }
+    },
+    {
+        "model": "portal.tarea",
+        "pk": 1,
+        "fields": {
+            "titulo": "Entregar informe mensual",
+            "descripcion": "Consolidar indicadores de noviembre y enviarlos a jefatura.",
+            "fecha_limite": "2026-12-02T18:00:00-03:00",
+            "estado": "EN_PROCESO",
+            "categoria": 1,
+            "contacto_asociado": 1,
+            "fecha_creacion": "2026-11-15T10:00:00-03:00"
+        }
+    },
+    {
+        "model": "portal.tarea",
+        "pk": 2,
+        "fields": {
+            "titulo": "Evaluación 3 Backend",
+            "descripcion": "CRUD con vistas basadas en clases, forms.py y evidencias en PDF.",
+            "fecha_limite": "2026-12-04T23:59:00-03:00",
+            "estado": "EN_PROCESO",
+            "categoria": 2,
+            "contacto_asociado": 2,
+            "fecha_creacion": "2026-11-15T10:00:00-03:00"
+        }
+    },
+    {
+        "model": "portal.tarea",
+        "pk": 3,
+        "fields": {
+            "titulo": "Estudiar para examen de Base de Datos",
+            "descripcion": "Repasar normalización y consultas con JOIN.",
+            "fecha_limite": "2026-12-09T10:00:00-03:00",
+            "estado": "PENDIENTE",
+            "categoria": 2,
+            "contacto_asociado": 2,
+            "fecha_creacion": "2026-11-15T10:00:00-03:00"
+        }
+    },
+    {
+        "model": "portal.tarea",
+        "pk": 4,
+        "fields": {
+            "titulo": "Control médico anual",
+            "descripcion": null,
+            "fecha_limite": "2026-12-11T09:30:00-03:00",
+            "estado": "PENDIENTE",
+            "categoria": 4,
+            "contacto_asociado": 4,
+            "fecha_creacion": "2026-11-15T10:00:00-03:00"
+        }
+    },
+    {
+        "model": "portal.tarea",
+        "pk": 5,
+        "fields": {
+            "titulo": "Comprar regalo de cumpleaños de Camila",
+            "descripcion": "Idea: libro o audífonos.",
+            "fecha_limite": "2026-12-14T20:00:00-03:00",
+            "estado": "PENDIENTE",
+            "categoria": 3,
+            "contacto_asociado": 3,
+            "fecha_creacion": "2026-11-15T10:00:00-03:00"
+        }
+    },
+    {
+        "model": "portal.tarea",
+        "pk": 6,
+        "fields": {
+            "titulo": "Pagar cuentas básicas",
+            "descripcion": "Luz, agua e internet.",
+            "fecha_limite": "2026-12-05T12:00:00-03:00",
+            "estado": "PENDIENTE",
+            "categoria": 5,
+            "contacto_asociado": null,
+            "fecha_creacion": "2026-11-15T10:00:00-03:00"
+        }
+    },
+    {
+        "model": "portal.tarea",
+        "pk": 7,
+        "fields": {
+            "titulo": "Reunión de planificación 2027",
+            "descripcion": "Preparar propuesta de objetivos del equipo.",
+            "fecha_limite": "2026-12-16T15:00:00-03:00",
+            "estado": "PENDIENTE",
+            "categoria": 1,
+            "contacto_asociado": 1,
+            "fecha_creacion": "2026-11-15T10:00:00-03:00"
+        }
+    },
+    {
+        "model": "portal.tarea",
+        "pk": 8,
+        "fields": {
+            "titulo": "Ordenar escritorio y archivos",
+            "descripcion": null,
+            "fecha_limite": "2026-11-20T19:00:00-03:00",
+            "estado": "COMPLETADA",
+            "categoria": 5,
+            "contacto_asociado": null,
+            "fecha_creacion": "2026-11-15T10:00:00-03:00"
+        }
+    }
+]

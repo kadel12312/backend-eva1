@@ -1,0 +1,58 @@
+{% extends 'portal/base.html' %}
+
+{% block titulo %}{{ contacto.nombre }} | Contactos{% endblock %}
+
+{% block contenido %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'bienvenida' %}">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'listado_contactos' %}">Contactos</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ contacto.nombre }}</li>
+    </ol>
+</nav>
+
+<div class="card card-agenda mb-4">
+    <div class="card-header bg-white border-0 pt-4 px-4">
+        <h2 class="titulo-pagina mb-0"><i class="bi bi-person-circle"></i> {{ contacto.nombre }}</h2>
+        <span class="badge text-bg-light border mt-2">{{ contacto.relacion }}</span>
+    </div>
+    <div class="card-body px-4">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Id</dt>
+            <dd class="col-sm-9">{{ contacto.id }}</dd>
+            <dt class="col-sm-3">Correo</dt>
+            <dd class="col-sm-9"><a href="mailto:{{ contacto.correo }}">{{ contacto.correo }}</a></dd>
+            <dt class="col-sm-3">Teléfono</dt>
+            <dd class="col-sm-9">{{ contacto.telefono|default:"--" }}</dd>
+            <dt class="col-sm-3">Relación</dt>
+            <dd class="col-sm-9">{{ contacto.relacion }}</dd>
+            <dt class="col-sm-3">Tareas asociadas</dt>
+            <dd class="col-sm-9">{{ tareas|length }}</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white border-0 pb-4 px-4 d-flex flex-wrap gap-2">
+        <a href="{% url 'listado_contactos' %}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+        <a href="{% url 'editar_contacto' contacto.pk %}" class="btn btn-warning"><i class="bi bi-pencil"></i> Editar</a>
+        <a href="{% url 'eliminar_contacto' contacto.pk %}" class="btn btn-danger"><i class="bi bi-trash3"></i> Eliminar</a>
+    </div>
+</div>
+
+<div class="card card-agenda">
+    <div class="card-body p-4">
+        <h5 class="fw-bold">Tareas vinculadas a este contacto</h5>
+        <ul class="list-group list-group-flush">
+            {% for tarea in tareas %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <a href="{% url 'detalle_tarea' tarea.pk %}">{{ tarea.titulo }}</a>
+                <span>
+                    <span class="badge rounded-pill badge-categoria me-1" style="background-color: {{ tarea.categoria.color_hex }};">{{ tarea.categoria.nombre }}</span>
+                    <span class="badge estado-{{ tarea.estado }}">{{ tarea.get_estado_display }}</span>
+                </span>
+            </li>
+            {% empty %}
+            <li class="list-group-item text-muted">Este contacto no tiene tareas vinculadas.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}
